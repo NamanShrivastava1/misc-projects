@@ -11,12 +11,9 @@ const pc = new Pinecone({
   apiKey: process.env.PINECONE_API_KEY,
 });
 
-
-export const pineconeIndex = pc.Index("company-policy");
+export const pineconeIndex = pc.index("company-policy");
 
 export const namespace = "novabyte-policy";
 
-export const getVectorStore = () => {
-  Pinecone.fromExisingIndex(embeddings, { pineconeIndex, namespace });
-};
-
+export const getVectorStore = () =>
+  PineconeStore.fromExistingIndex(embeddings, { pineconeIndex, namespace });
